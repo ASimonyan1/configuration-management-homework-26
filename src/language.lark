@@ -1,0 +1,14 @@
+start: (declaration | value)*
+declaration: "var" NAME value ";"
+?value: OCTAL -> octal
+      | ESCAPED_STRING -> string
+      | array
+      | reference
+array: "<<" [value ("," value)*] ">>"
+reference: "${" NAME "}"
+NAME: /[_a-z]+/
+OCTAL: /0[oO][0-7]+/
+%ignore /\|\|[^\r\n]*/
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
