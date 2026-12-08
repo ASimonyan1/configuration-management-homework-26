@@ -20,7 +20,8 @@ class ConfigError(ValueError):
 
 def located(token, message):
     """Добавить координаты к диагностике."""
-    return ConfigError(f"Строка {token.line}, столбец {token.column}: {message}")
+    location = f"Строка {token.line}, столбец {token.column}"
+    return ConfigError(f"{location}: {message}")
 
 
 @v_args(inline=True)
@@ -74,7 +75,8 @@ def evaluate(text):
     except UnexpectedInput as error:
         location = f"Строка {error.line}, столбец {error.column}"
         context = error.get_context(text).rstrip()
-        raise ConfigError(f"{location}: ошибка синтаксиса\n{context}") from error
+        message = f"{location}: ошибка синтаксиса\n{context}"
+        raise ConfigError(message) from error
     except VisitError as error:
         if isinstance(error.orig_exc, ConfigError):
             raise error.orig_exc from error
